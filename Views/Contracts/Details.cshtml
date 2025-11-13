@@ -1,0 +1,69 @@
+﻿@model ABC_RETAIL.Models.Contract
+
+@{
+    ViewData["Title"] = "Delete Contract";
+}
+
+<h2 class="mb-4 text-danger fw-bold animate__animated animate__fadeInDown">Delete Contract</h2>
+
+<div class="shadow-sm rounded p-3 mb-3 table-responsive">
+    <table class="table table-bordered align-middle">
+        <tr>
+            <th class="table-warning">Title</th>
+            <td>@Model.Title</td>
+        </tr>
+        <tr>
+            <th class="table-warning">Client</th>
+            <td>@Model.ClientName</td>
+        </tr>
+        <tr>
+            <th class="table-warning">Start Date</th>
+            <td>@Model.StartDate.ToShortDateString()</td>
+        </tr>
+        <tr>
+            <th class="table-warning">End Date</th>
+            <td>@Model.EndDate.ToShortDateString()</td>
+        </tr>
+        <tr>
+            <th class="table-warning">Document</th>
+            <td>
+                @if (!string.IsNullOrEmpty(Model.FileUrl))
+                {
+                    <a href="@Model.FileUrl" target="_blank" class="text-warning fw-semibold text-decoration-none">View Document</a>
+                }
+                else
+                {
+                    <span class="text-muted">No document</span>
+                }
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="mb-3">
+    <p class="text-danger fw-bold">Are you sure you want to delete this contract?</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="RowKey" />
+    <button type="submit" class="btn btn-danger shadow-sm me-2">
+        <i class="bi bi-trash me-1"></i> Delete
+    </button>
+    <a asp-action="Index" class="btn btn-secondary shadow-sm">
+        <i class="bi bi-x-circle me-1"></i> Cancel
+    </a>
+</form>
+
+<style>
+    .animate__animated {
+        animation-duration: 0.8s;
+        animation-fill-mode: both;
+    }
+
+    table th {
+        width: 25%;
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+

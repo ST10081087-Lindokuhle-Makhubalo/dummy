@@ -1,0 +1,106 @@
+﻿@model IEnumerable<ABC_RETAIL.Models.Customer>
+
+@{
+    ViewData["Title"] = "Customers List";
+}
+
+<h2 class="mb-4 text-success fw-bold">Customers</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success mb-3 btn-lg shadow-sm">
+        <i class="bi bi-person-plus-fill"></i> Add New Customer
+    </a>
+</p>
+
+<div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover align-middle table-striped">
+        <thead class="table-success text-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var customer in Model)
+                {
+                    <tr class="align-middle">
+                        <td>@customer.Name</td>
+                        <td>@customer.Email</td>
+                        <td>@customer.Phone</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-pk="@customer.PartitionKey" asp-route-rk="@customer.RowKey" class="btn btn-sm btn-info me-1 shadow-sm">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+
+                            <button type="button" class="btn btn-sm btn-danger shadow-sm" data-bs-toggle="modal" data-bs-target="#deleteModal-@customer.RowKey">
+                                <i class="bi bi-trash-fill"></i> Delete
+                            </button>
+
+                            <div class="modal fade" id="deleteModal-@customer.RowKey" tabindex="-1" aria-labelledby="deleteModalLabel-@customer.RowKey" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header bg-danger text-white">
+                                            <h5 class="modal-title" id="deleteModalLabel-@customer.RowKey">Confirm Delete</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            Are you sure you want to delete <strong>@customer.Name</strong>?
+                                        </div>
+                                        <div class="modal-footer">
+                                            <form asp-action="Delete" method="post">
+                                                <input type="hidden" name="pk" value="@customer.PartitionKey" />
+                                                <input type="hidden" name="rk" value="@customer.RowKey" />
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted fw-semibold">No customers found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #d4edda;
+        transform: scale(1.02);
+        transition: all 0.2s ease;
+    }
+
+    .btn-info:hover {
+        background-color: #0dcaf0cc;
+        transform: scale(1.05);
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333cc;
+        transform: scale(1.05);
+    }
+
+    .modal-header.bg-danger {
+        border-bottom: none;
+    }
+
+    .table-responsive {
+        padding: 10px;
+        background-color: #ffffff;
+        border-radius: 15px;
+    }
+</style>
+

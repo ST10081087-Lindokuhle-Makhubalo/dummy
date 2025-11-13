@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold text-primary animate__animated animate__fadeInDown">Welcome to ABC Retail</h1>
+    <p class="lead animate__animated animate__fadeInUp animate__delay-1s">
+        Easily manage your products, customers, orders, and contracts in one platform.
+    </p>
+
+    <div class="my-4 d-flex justify-content-center">
+        <img src="~/images/abc.png" class="dashboard-image shadow-lg animate__animated animate__zoomIn" alt="Dashboard">
+    </div>
+
+    <div class="mt-4 d-flex justify-content-center flex-wrap gap-3">
+        <a class="btn btn-primary btn-lg btn-dashboard shadow-sm" asp-controller="Products" asp-action="Index">
+            <i class="bi bi-box-seam me-2"></i> Products
+        </a>
+        <a class="btn btn-success btn-lg btn-dashboard shadow-sm" asp-controller="Customers" asp-action="Index">
+            <i class="bi bi-people me-2"></i> Customers
+        </a>
+        <a class="btn btn-info btn-lg btn-dashboard shadow-sm" asp-controller="Orders" asp-action="Index">
+            <i class="bi bi-cart-check me-2"></i> Orders
+        </a>
+        <a class="btn btn-warning btn-lg btn-dashboard shadow-sm" asp-controller="Contracts" asp-action="Index">
+            <i class="bi bi-file-earmark-text me-2"></i> Contracts
+        </a>
+    </div>
+
+    <div class="mt-5 text-muted">
+        <h4 class="fw-semibold text-dark">Why Choose ABC Retail?</h4>
+        <p class="fs-5">
+            Streamline retail operations, save time, reduce errors, and stay organized. ABC Retail centralizes all your operations in one sleek platform.
+        </p>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h3 class="fw-bold text-center text-dark mb-4">Key Features</h3>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100 border-0 hover-card p-3 text-center">
+                <i class="bi bi-box-seam display-5 text-primary mb-3"></i>
+                <h5 class="card-title fw-bold">Product Management</h5>
+                <p class="card-text text-muted">Add, edit, and monitor products with real-time stock updates.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100 border-0 hover-card p-3 text-center">
+                <i class="bi bi-people display-5 text-success mb-3"></i>
+                <h5 class="card-title fw-bold">Customer Tracking</h5>
+                <p class="card-text text-muted">Maintain customer profiles and ensure excellent service delivery.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100 border-0 hover-card p-3 text-center">
+                <i class="bi bi-cart-check display-5 text-info mb-3"></i>
+                <h5 class="card-title fw-bold">Order Management</h5>
+                <p class="card-text text-muted">Track, approve, and manage orders efficiently.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100 border-0 hover-card p-3 text-center">
+                <i class="bi bi-file-earmark-text display-5 text-warning mb-3"></i>
+                <h5 class="card-title fw-bold">Contracts</h5>
+                <p class="card-text text-muted">Create, update, and store contracts securely.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-light mt-5 p-4 text-center border-top">
+    <p class="mb-1 text-muted">© 2025 ABC Retail. All rights reserved.</p>
+</footer>
+
+<style>
+    /* Make dashboard image smaller and responsive */
+    .dashboard-image {
+        width: 500px; /* smaller than original */
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .dashboard-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+    /* Buttons with smooth hover effects */
+    .btn-dashboard {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .btn-dashboard:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+        }
+
+    /* Cards hover effect */
+    .hover-card {
+        border-radius: 15px;
+        transition: all 0.3s ease;
+    }
+
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+    /* Key feature card text */
+    .card-title {
+        font-size: 1.2rem;
+    }
+
+    .card-text {
+        font-size: 0.95rem;
+    }
+
+    /* Smooth animation */
+    .animate__animated {
+        animation-duration: 1s;
+        animation-fill-mode: both;
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
